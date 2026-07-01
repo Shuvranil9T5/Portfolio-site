@@ -1,0 +1,41 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+
+<div class="hero">
+    <h1>Hi, I'm Shuvranil 👋</h1>
+    <h2>I am <span id="typing"></span></h2>
+
+    <a href="/projects/" class="btn">View Projects</a>
+    <a href="/personal_site/main/static/main/main_cv.pdf" class="btn" download>Download Resume</a>
+</div>
+
+<!-- Skills -->
+<div class="container">
+    <h2>Skills</h2>
+
+    <div class="card">Python</div>
+    <div class="card">Machine Learning</div>
+    <div class="card">Django</div>
+    <div class="card">Deep Learning</div>
+</div>
+
+<!-- GitHub -->
+<div class="container">
+    <h2>GitHub</h2>
+    <a href="https://github.com/Shuvranil9T5" class="btn">Visit My GitHub</a>
+</div>
+
+<div class="container">
+    <h2>Featured Projects</h2>
+
+    {% for project in featured_projects %}
+        <div class="card">
+            <h3>{{ project.title }}</h3>
+            <p>{{ project.description }}</p>
+            <a href="{{ project.link }}" class="btn">View</a>
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
